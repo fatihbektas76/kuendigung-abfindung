@@ -468,6 +468,19 @@ export default function ResturlaubRechner() {
                   Urlaubsabgeltung in Euro berechnen &rarr;
                 </Link>
               </div>
+
+              {/* Disclaimer */}
+              <div className="mt-6 py-3 px-4 bg-amber-50 rounded-sm border border-amber-300">
+                <p className="text-[0.82rem] text-amber-900 leading-relaxed m-0">
+                  <strong>Wichtiger Hinweis:</strong> Dieses Ergebnis ersetzt keine anwaltliche Beratung.
+                  Der tatsächliche Resturlaubsanspruch kann durch Arbeitsvertrag, Tarifvertrag,
+                  nicht erfüllte Hinweispflicht des Arbeitgebers (EuGH C-684/16 &bdquo;Max-Planck&ldquo;, BAG 9 AZR 541/15)
+                  oder Sonderregelungen abweichen. Für eine verbindliche Prüfung wenden Sie sich bitte an einen{' '}
+                  <Link href="/#kontakt" className="text-amber-900 underline hover:text-amber-700">
+                    Fachanwalt für Arbeitsrecht
+                  </Link>.
+                </p>
+              </div>
             </div>
           )}
         </div>

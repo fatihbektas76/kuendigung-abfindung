@@ -239,6 +239,19 @@ export default function KuendigungsfristBerechnenArbeitnehmerPage() {
             >
               Kündigungsfrist jetzt berechnen &rarr;
             </Link>
+
+            {/* Disclaimer */}
+            <div className="mt-6 py-3 px-4 bg-amber-50 rounded-sm border border-amber-300">
+              <p className="text-[0.82rem] text-amber-900 leading-relaxed m-0">
+                <strong>Wichtiger Hinweis:</strong> Rechner und Inhalte dieser Seite ersetzen keine
+                anwaltliche Beratung. Die tatsächliche Kündigungsfrist kann durch Arbeitsvertrag,
+                Tarifvertrag oder Sonderregelungen abweichen. Für eine verbindliche Prüfung wenden
+                Sie sich bitte an einen{' '}
+                <Link href="/#kontakt" className="text-amber-900 underline hover:text-amber-700">
+                  Fachanwalt für Arbeitsrecht
+                </Link>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
