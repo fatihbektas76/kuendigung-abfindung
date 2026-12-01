@@ -73,6 +73,13 @@ export default function Step5Dokumente({
         {errors.datenschutz && <p className="text-[0.78rem] text-red-500 mt-1 ml-8">{errors.datenschutz}</p>}
       </div>
 
+      {/* Rechtlicher Hinweis zum Formular */}
+      <div className="py-3 px-4 bg-cream border-l-[3px] border-gold rounded-sm">
+        <p className="text-[0.8rem] text-ink-light m-0 leading-relaxed">
+          <strong className="text-ink">{t.step5.legalDisclaimerLabel}</strong> {t.step5.legalDisclaimerText}
+        </p>
+      </div>
+
       {/* Submit */}
       <button
         type="button"
