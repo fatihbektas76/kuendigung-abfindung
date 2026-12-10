@@ -227,12 +227,12 @@ export default function ContactForm() {
                     </div>
                   </div>
 
-                  {/* Klagefrist-Hinweis \u2014 \u00a7 4 KSchG */}
+                  {/* Klagefrist-Hinweis — § 4 KSchG */}
                   <div className="py-3 px-4 bg-amber-50 border border-amber-200 rounded-sm mb-3">
                     <p className="text-[0.82rem] text-amber-900 leading-relaxed m-0">
-                      <strong>Wichtiger Hinweis:</strong> Falls Sie eine K\u00fcndigung erhalten haben,
-                      beachten Sie die 3-Wochen-Klagefrist nach \u00a7 4 KSchG. Die Frist beginnt mit
-                      dem Zugang der K\u00fcndigung und ist in der Regel nicht verl\u00e4ngerbar \u2014 rufen Sie
+                      <strong>Wichtiger Hinweis:</strong> Falls Sie eine Kündigung erhalten haben,
+                      beachten Sie die 3-Wochen-Klagefrist nach § 4 KSchG. Die Frist beginnt mit
+                      dem Zugang der Kündigung und ist in der Regel nicht verlängerbar — rufen Sie
                       uns bei zeitlicher Dringlichkeit direkt an:{' '}
                       <a href="tel:+4962213214470" className="text-amber-900 underline hover:text-amber-700 font-semibold">
                         +49 6221 32144-70
@@ -245,7 +245,7 @@ export default function ContactForm() {
                     disabled={loading}
                     className="w-full py-3.5 bg-gold text-white border-none rounded-sm font-sans text-base font-semibold cursor-pointer transition-all mt-2 hover:bg-gold-dark hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(166,139,75,0.25)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
                   >
-                    {loading ? 'Wird gesendet...' : 'Kostenlose Ersteinsch\u00e4tzung anfordern \u2192'}
+                    {loading ? 'Wird gesendet...' : 'Kostenlose Ersteinschätzung anfordern →'}
                   </button>
                   <p className="text-[0.76rem] text-ink-muted mt-3 text-center leading-relaxed">
                     Mit dem Absenden stimmen Sie unserer{' '}
