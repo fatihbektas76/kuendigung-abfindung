@@ -255,6 +255,19 @@ export default function ContactForm() {
                       after written acceptance of the mandate.
                     </p>
                   </div>
+                  {/* Filing deadline notice — § 4 KSchG */}
+                  <div className="py-3 px-4 bg-amber-50 border border-amber-200 rounded-sm mb-3">
+                    <p className="text-[0.82rem] text-amber-900 leading-relaxed m-0">
+                      <strong>Important notice:</strong> If you have received a termination notice,
+                      please note the 3-week filing deadline (§ 4 KSchG). The deadline starts on
+                      the day the termination is served on you and is generally not extendable —
+                      call us directly if time is critical:{' '}
+                      <a href="tel:+4962213214470" className="text-amber-900 underline hover:text-amber-700 font-semibold">
+                        +49 6221 32144-70
+                      </a>.
+                    </p>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={loading}

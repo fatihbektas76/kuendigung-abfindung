@@ -1,6 +1,6 @@
 'use client';
 
-import type { StepErrors, FileAttachment } from '../types';
+import type { StepErrors, FileAttachment, Rechtsgebiet } from '../types';
 import { useLanguage } from '../LanguageContext';
 import FileUpload from '@/components/mandantenaufnahme/FileUpload';
 
@@ -12,7 +12,13 @@ interface Step6Props {
   errors: StepErrors;
   loading: boolean;
   onSubmit: () => void;
+  rechtsgebiet: Rechtsgebiet;
 }
+
+// Rechtsgebiete, bei denen typischerweise die 3-Wochen-Klagefrist (§ 4 KSchG)
+// läuft. Aufhebungsvertrag passt textlich nicht ("Kündigung erhalten"), daher
+// bewusst nicht enthalten.
+const KLAGEFRIST_RELEVANT: Rechtsgebiet[] = ['kuendigung', 'abfindung'];
 
 export default function Step6Dokumente({
   files,
@@ -22,8 +28,10 @@ export default function Step6Dokumente({
   errors,
   loading,
   onSubmit,
+  rechtsgebiet,
 }: Step6Props) {
   const { t } = useLanguage();
+  const showKlagefrist = KLAGEFRIST_RELEVANT.includes(rechtsgebiet);
 
   return (
     <div className="space-y-5">
@@ -50,6 +58,20 @@ export default function Step6Dokumente({
           </p>
         </div>
       </div>
+
+      {/* Klagefrist-Hinweis — nur bei Rechtsgebiet "kuendigung" oder "abfindung" */}
+      {showKlagefrist && (
+        <div className="py-4 px-5 bg-amber-50 border border-amber-200 rounded-sm">
+          <div className="flex gap-3">
+            <svg className="min-w-[20px] text-amber-600 mt-0.5" width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p className="text-[0.82rem] text-amber-900 m-0 leading-relaxed">
+              <strong>{t.step6.klagefristLabel}</strong> {t.step6.klagefristText}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Datenschutz */}
       <div>
