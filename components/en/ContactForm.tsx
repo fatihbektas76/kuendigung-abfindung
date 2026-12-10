@@ -245,6 +245,16 @@ export default function ContactForm() {
                       dismissal letter.
                     </div>
                   </div>
+                  {/* Legal notice about this form */}
+                  <div className="py-3 px-4 bg-cream border-l-[3px] border-gold rounded-sm mt-4 mb-2">
+                    <p className="text-[0.8rem] text-ink-light m-0 leading-relaxed">
+                      <strong className="text-ink">Legal notice about this form:</strong>{' '}
+                      Submitting this form does not create an attorney-client relationship.
+                      The form is used solely to prepare a free first check and does not
+                      constitute legal advice. Legally binding advice is provided only
+                      after written acceptance of the mandate.
+                    </p>
+                  </div>
                   <button
                     type="submit"
                     disabled={loading}
