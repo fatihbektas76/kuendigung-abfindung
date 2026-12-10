@@ -6,18 +6,7 @@ import { getGraphConfig, sendMailViaGraph } from '@/lib/graph-mailer';
 export const runtime = 'nodejs';
 export const maxDuration = 30;
 
-const BREVO_API_URL = 'https://api.brevo.com/v3';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function isBrevoConfigured(): boolean {
-  const key = process.env.BREVO_API_KEY;
-  if (!key) return false;
-  const s = key.trim();
-  if (s.length < 20) return false;
-  if (s === 'your_key_here') return false;
-  if (/^placeholder[_-]/i.test(s)) return false;
-  return true;
-}
 
 function escapeHtml(str: string): string {
   return str
@@ -337,10 +326,10 @@ export async function POST(request: NextRequest) {
       webhookData = { ...formData, name: `${formData.vorname} ${formData.nachname}`, formType: 'kuendigung' };
     }
 
-    // Versand: MS Graph, falls konfiguriert; sonst Brevo als Fallback.
-    // Beide Wege sind best-effort — bei Fehler landet der Lead trotzdem via
-    // forwardLeadToAdmin() im APOS-Admin, der Admin bekommt einen Telegram-Alert
-    // und kann den Lead im Dashboard verfolgen. Das Formular darf hier nicht crashen.
+    // Versand ausschließlich via MS Graph. Best-effort — bei Fehler landet der
+    // Lead trotzdem via forwardLeadToAdmin() im APOS-Admin, der Admin bekommt
+    // einen Telegram-Alert und kann den Lead im Dashboard verfolgen. Das
+    // Formular darf hier nicht crashen.
     const graphCfg = getGraphConfig();
     try {
       if (graphCfg) {
@@ -355,31 +344,8 @@ export async function POST(request: NextRequest) {
             contentBytes: a.content,
           })),
         });
-      } else if (isBrevoConfigured()) {
-        console.log('[Mail] Sende via Brevo (kein MS-Graph-Config gefunden)');
-        const emailPayload: Record<string, unknown> = {
-          sender: { name: 'Mandantenaufnahme', email: 'fb@fb-re.de' },
-          to: [{ email: 'bektas@apos.legal', name: 'Fatih Bektas' }],
-          subject,
-          htmlContent,
-        };
-        if (attachments.length > 0) {
-          emailPayload.attachment = attachments;
-        }
-        const emailRes = await fetch(`${BREVO_API_URL}/smtp/email`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'api-key': process.env.BREVO_API_KEY as string,
-          },
-          body: JSON.stringify(emailPayload),
-        });
-        if (!emailRes.ok) {
-          const text = await emailRes.text();
-          console.error('[Mail] Brevo failed:', emailRes.status, text.slice(0, 400));
-        }
       } else {
-        console.warn('[Mail] Weder MS Graph noch Brevo konfiguriert — Lead geht ausschließlich via Admin-Ingest.');
+        console.warn('[Mail] MS Graph nicht konfiguriert — Lead geht ausschließlich via Admin-Ingest.');
       }
     } catch (mailErr) {
       console.error('[Mail] Versand fehlgeschlagen (non-fatal):', mailErr);
