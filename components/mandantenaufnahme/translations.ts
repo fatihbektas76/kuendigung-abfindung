@@ -130,6 +130,16 @@ const de = {
   step5: {
     heading: 'Dokumente & Absenden',
     description: 'Laden Sie relevante Unterlagen hoch und senden Sie Ihre Mandantenaufnahme ab.',
+    pflichtLabel: 'Diese Dokumente benötigen wir zwingend:',
+    pflichtItems: [
+      'Kündigungsschreiben (Vorder- und Rückseite, alle Seiten)',
+      'Arbeitsvertrag inkl. aller Anlagen (Zusatzvereinbarungen, Bonus- und Zielvereinbarungen, Nebenabreden)',
+      'Letzte 3 Lohn- oder Gehaltsabrechnungen',
+    ],
+    pflichtRsvLabel: 'Falls Sie eine Rechtsschutzversicherung haben:',
+    pflichtRsvText: 'Bitte zusätzlich die Versicherungspolice oder die letzte Beitragsrechnung hochladen — wir brauchen das für die Deckungsanfrage beim Versicherer.',
+    pflichtNoteLabel: 'Noch nicht alles zur Hand?',
+    pflichtNoteText: 'Kein Grund zu warten — bitte das Formular trotzdem absenden. Fehlende Unterlagen können Sie uns später per E-Mail an bektas@apos.legal nachreichen.',
     warningLabel: 'Wichtiger Hinweis:',
     warningText: 'Falls Sie eine Kündigung erhalten haben, beachten Sie die 3-Wochen-Klagefrist (§ 4 KSchG). Kontaktieren Sie uns umgehend.',
     datenschutzPre: 'Ich habe die',
@@ -407,6 +417,16 @@ const en: Translations = {
   step5: {
     heading: 'Documents & Submit',
     description: 'Upload relevant documents and submit your client intake.',
+    pflichtLabel: 'We absolutely need these documents:',
+    pflichtItems: [
+      'Termination letter (front and back, all pages)',
+      'Employment contract including all annexes (addenda, bonus and target agreements, side letters)',
+      'Last 3 pay slips',
+    ],
+    pflichtRsvLabel: 'If you have legal protection insurance:',
+    pflichtRsvText: 'Please also upload your insurance policy or most recent premium invoice — we need it for the coverage request with your insurer.',
+    pflichtNoteLabel: "Don't have everything to hand?",
+    pflichtNoteText: 'No reason to wait — please submit the form anyway. You can send any missing documents later by email to bektas@apos.legal.',
     warningLabel: 'Important notice:',
     warningText: 'If you have received a termination notice, please note the 3-week filing deadline (§ 4 KSchG). Contact us immediately.',
     datenschutzPre: 'I have read the',

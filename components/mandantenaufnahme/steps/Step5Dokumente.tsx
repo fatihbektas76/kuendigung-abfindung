@@ -35,6 +35,26 @@ export default function Step5Dokumente({
         {t.step5.description}
       </p>
 
+      {/* Pflichtdokumente */}
+      <div className="py-4 px-5 bg-cream border-l-[3px] border-gold-dark rounded-sm">
+        <p className="text-[0.86rem] font-semibold text-ink m-0 mb-2.5">
+          {t.step5.pflichtLabel}
+        </p>
+        <ul className="text-[0.84rem] text-ink-light leading-relaxed m-0 pl-5 list-disc space-y-1">
+          {t.step5.pflichtItems.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+        <p className="text-[0.82rem] text-ink-light leading-relaxed mt-3 mb-0">
+          <strong className="text-ink">{t.step5.pflichtRsvLabel}</strong>{' '}
+          {t.step5.pflichtRsvText}
+        </p>
+        <p className="text-[0.82rem] text-ink-muted leading-relaxed mt-3 mb-0 italic">
+          <strong className="text-ink not-italic">{t.step5.pflichtNoteLabel}</strong>{' '}
+          {t.step5.pflichtNoteText}
+        </p>
+      </div>
+
       {/* File Upload — 20 MB. Dank MS-Graph-Upload-Session gehen die Dateien
           direkt vom Client zu Microsoft (an unserer Function vorbei), das
           alte 4,5-MB-Vercel-Body-Limit gilt hier nicht mehr. */}
