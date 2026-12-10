@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createContact, sendNotificationEmail } from '@/lib/brevo';
+import { sendContactNotification } from '@/lib/notification-mail';
 import { forwardLeadToAdmin } from '@/lib/admin-ingest';
 
 export async function POST(request: NextRequest) {
@@ -35,8 +35,9 @@ export async function POST(request: NextRequest) {
       message: String(message).slice(0, 5000),
     };
 
-    // Fire-and-forget: APOS-Admin-Ingest (Telegram-Alert + Admin-Dashboard-Lead).
-    // Fehler werden intern geschluckt, blockieren niemals den Brevo-Flow.
+    // Lead-Backups: Benachrichtigungs-Mail an bektas@apos.legal via MS Graph +
+    // APOS-Admin-Ingest (Telegram-Alert + Admin-Dashboard-Lead). Beide
+    // best-effort — bei Fehler bleibt der jeweils andere Pfad erhalten.
     const pageUrl = request.headers.get('referer') ?? null;
     const adminIngest = forwardLeadToAdmin({
       name: contactData.name,
@@ -53,23 +54,18 @@ export async function POST(request: NextRequest) {
     });
 
     const results = await Promise.allSettled([
-      createContact(contactData),
-      sendNotificationEmail(contactData),
+      sendContactNotification(contactData),
       adminIngest,
     ]);
 
-    const [contactResult, emailResult, adminResult] = results;
-    if (contactResult.status === 'rejected') {
-      console.error('Brevo contact creation failed:', contactResult.reason);
-    }
-    if (emailResult.status === 'rejected') {
-      console.error('Brevo email sending failed:', emailResult.reason);
+    const [mailResult, adminResult] = results;
+    if (mailResult.status === 'rejected') {
+      console.error('[Mail] Contact notification failed:', mailResult.reason);
     }
     if (adminResult.status === 'rejected') {
       console.error('APOS admin ingest failed:', adminResult.reason);
     }
 
-    // Return success to user even if one fails, but log errors
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Contact form error:', error);

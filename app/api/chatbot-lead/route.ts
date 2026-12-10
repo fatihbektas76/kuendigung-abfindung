@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createContact, sendNotificationEmail } from '@/lib/brevo';
+import { sendContactNotification } from '@/lib/notification-mail';
 import { forwardLeadToAdmin } from '@/lib/admin-ingest';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Ungueltige E-Mail.' }, { status: 400 });
     }
 
-    const contactData = {
+    const notificationPayload = {
       name,
       email,
       phone,
@@ -39,20 +39,10 @@ export async function POST(request: NextRequest) {
       message: `[Chatbot-Gespraech von ${pageUrl}]\n\n${chatSummary}`,
     };
 
-    const results = await Promise.allSettled([
-      createContact(contactData),
-      sendNotificationEmail({
-        ...contactData,
-        disputeType: `Chatbot: ${topicCategory}`,
-      }),
-    ]);
-
-    const [contactResult, emailResult] = results;
-    if (contactResult.status === 'rejected') {
-      console.error('Chatbot lead contact creation failed:', contactResult.reason);
-    }
-    if (emailResult.status === 'rejected') {
-      console.error('Chatbot lead email sending failed:', emailResult.reason);
+    try {
+      await sendContactNotification(notificationPayload);
+    } catch (mailErr) {
+      console.error('[Mail] Chatbot lead notification failed:', mailErr);
     }
 
     forwardLeadToAdmin({
