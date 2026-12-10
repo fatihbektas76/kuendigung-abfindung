@@ -418,6 +418,7 @@ function MandantenFormularAllgemeinInner() {
             errors={errors}
             loading={loading}
             onSubmit={handleSubmit}
+            rechtsgebiet={data.rechtsgebiet}
           />
         );
       default:

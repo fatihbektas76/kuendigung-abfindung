@@ -226,6 +226,20 @@ export default function ContactForm() {
                       haben.
                     </div>
                   </div>
+
+                  {/* Klagefrist-Hinweis \u2014 \u00a7 4 KSchG */}
+                  <div className="py-3 px-4 bg-amber-50 border border-amber-200 rounded-sm mb-3">
+                    <p className="text-[0.82rem] text-amber-900 leading-relaxed m-0">
+                      <strong>Wichtiger Hinweis:</strong> Falls Sie eine K\u00fcndigung erhalten haben,
+                      beachten Sie die 3-Wochen-Klagefrist nach \u00a7 4 KSchG. Die Frist beginnt mit
+                      dem Zugang der K\u00fcndigung und ist in der Regel nicht verl\u00e4ngerbar \u2014 rufen Sie
+                      uns bei zeitlicher Dringlichkeit direkt an:{' '}
+                      <a href="tel:+4962213214470" className="text-amber-900 underline hover:text-amber-700 font-semibold">
+                        +49 6221 32144-70
+                      </a>.
+                    </p>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={loading}
